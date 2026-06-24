@@ -1,4 +1,3 @@
-
 import hero from "../../assets/hero-bg.jpg";
 import { useState } from "react";
 
@@ -13,25 +12,51 @@ export function Cta() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // your API call here
+    setIsSubmitting(true);
 
-    setSubmitted(true);
+    const url = import.meta.env.VITE_GOOGLE_SCRIPT_URL;
 
-    // reset all fields
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      company: "",
-      message: "",
+    const formBody = new URLSearchParams({
+      NAME: formData.name,
+      EMAIL: formData.email,
+      PHONE: formData.phone,
+      COMPANY: formData.company,
+      DESCRIPTION: formData.message,
     });
 
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 5000);
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        body: formBody,
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          company: "",
+          message: "",
+        });
+
+        setTimeout(() => {
+          setSubmitted(false);
+        }, 3000);
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -65,7 +90,8 @@ export function Cta() {
     lg:text-[72px]
   "
           >
-            Ready to build a brand people <span className="italic text-accent-deep">remember?</span>
+            Ready to build a brand people{" "}
+            <span className="italic text-accent-deep">remember?</span>
           </h2>
 
           <h5
@@ -79,8 +105,8 @@ export function Cta() {
     text-muted-foreground
   "
           >
-            Tell us about your project and we'll get back within two business days with the next
-            steps.
+            Tell us about your project and we'll get back within two business
+            days with the next steps.
           </h5>
         </div>
 
@@ -102,37 +128,54 @@ export function Cta() {
               {submitted && (
                 <div
                   className="
-                    mb-6
-                    rounded-xl
-                    border
-                    border-green-200
-                    bg-green-50
-                    px-4
-                    py-3
-                    text-sm
-                    text-green-700
-                  "
+      mb-6
+      rounded-xl
+      border
+      border-green-200
+      bg-green-50
+      px-4
+      py-4
+      text-sm
+      text-green-700
+      animate-in
+      fade-in
+      slide-in-from-top-2
+      duration-500
+    "
                 >
-                  ✓ Thank you! Your inquiry has been sent successfully.
+                  <div className="font-medium">
+                    ✓ Inquiry submitted successfully
+                  </div>
+
+                  <div className="mt-1 text-green-600">
+                    Thank you for reaching out. We'll review your project
+                    details and get back to you within 2 business days.
+                  </div>
                 </div>
               )}
 
               <div className="grid gap-5 md:grid-cols-2">
                 <input
                   type="text"
+                  name="name"
                   placeholder="Full Name"
                   required
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
                   className="rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep"
                 />
 
                 <input
                   type="email"
+                  name="email"
                   placeholder="Email Address"
                   required
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                   className="rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep"
                 />
               </div>
@@ -140,27 +183,36 @@ export function Cta() {
               <div className="mt-5 grid gap-5 md:grid-cols-2">
                 <input
                   type="tel"
+                  name="phone"
                   placeholder="Phone Number"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
                   className="rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep"
                 />
 
                 <input
                   type="text"
+                  name="company"
                   placeholder="Company"
                   value={formData.company}
-                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, company: e.target.value })
+                  }
                   className="rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep"
                 />
               </div>
 
               <textarea
                 rows={6}
+                name="description"
                 required
                 placeholder="Tell us about your project..."
                 value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, message: e.target.value })
+                }
                 className="
     mt-5
     w-full
@@ -176,11 +228,12 @@ export function Cta() {
               />
               <button
                 type="submit"
-                disabled={submitted}
+                disabled={isSubmitting}
                 className="
     mt-6
     inline-flex
     items-center
+    justify-center
     gap-3
     rounded-full
     bg-foreground
@@ -188,12 +241,43 @@ export function Cta() {
     py-3.5
     text-sm
     text-background
-    transition
+    transition-all
+    duration-300
+    hover:scale-105
     hover:opacity-90
-    disabled:opacity-50
+    active:scale-95
+    disabled:cursor-not-allowed
+    disabled:opacity-70
   "
               >
-                {submitted ? "Sent Successfully ✓" : "Send Inquiry →"}
+                {isSubmitting ? (
+                  <>
+                    <svg
+                      className="h-4 w-4 animate-spin"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        opacity="0.25"
+                      />
+                      <path
+                        d="M22 12a10 10 0 00-10-10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                    </svg>
+                    Sending...
+                  </>
+                ) : submitted ? (
+                  "✓ Sent Successfully"
+                ) : (
+                  "Send Inquiry →"
+                )}
               </button>
             </form>
           </div>
