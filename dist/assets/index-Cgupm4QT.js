@@ -773,7 +773,7 @@ md:text-[22px]\r
   duration-300\r
   hover:-translate-y-1\r
   hover:shadow-xl\r
-`,children:[(0,V.jsx)(`p`,{className:`text-[11px] uppercase tracking-wider text-muted-foreground`,children:e.k}),(0,V.jsx)(`p`,{className:`mt-3 font-display text-[28px]`,children:(0,V.jsx)(z_,{to:e.v,suffix:e.s})})]},e.k))}),(0,V.jsx)(`div`,{className:`mt-5 rounded-2xl bg-surface p-4`,children:(0,V.jsxs)(`div`,{className:`flex items-end justify-between`,children:[(0,V.jsxs)(`div`,{children:[(0,V.jsx)(`p`,{className:`text-[11px] uppercase tracking-wider text-muted-foreground`,children:`Audience growth`}),(0,V.jsx)(`p`,{className:`mt-1 font-display text-lg`,children:`+182% YoY`})]}),(0,V.jsx)(`div`,{className:`flex gap-1`,children:[24,36,28,48,42,60,52,72,68,88,76,96].map((e,t)=>(0,V.jsx)(Y.span,{initial:{height:0},whileInView:{height:e},viewport:{once:!0},transition:{duration:.7,delay:t*.05,ease:[.2,.7,.2,1]},className:`w-[10px] rounded-full bg-accent-deep/70`,style:{height:e}},t))})]})})]})})})]})})})}function V_(){let[e,t]=(0,b.useState)(!1),[n,r]=(0,b.useState)({name:``,email:``,phone:``,company:``,message:``});return(0,V.jsxs)(`section`,{id:`cta`,className:`relative overflow-hidden py-20 lg:py-24`,children:[(0,V.jsx)(`img`,{src:xd,alt:``,"aria-hidden":!0,className:`pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-20`}),(0,V.jsx)(`div`,{className:`pointer-events-none absolute inset-0 -z-10 bg-background/90`}),(0,V.jsxs)(`div`,{className:`container-x`,children:[(0,V.jsxs)(`div`,{className:`mx-auto mb-14 max-w-5xl text-center`,children:[(0,V.jsx)(`span`,{className:`eyebrow mx-auto`,children:`Let's Begin`}),(0,V.jsxs)(`h2`,{className:`\r
+`,children:[(0,V.jsx)(`p`,{className:`text-[11px] uppercase tracking-wider text-muted-foreground`,children:e.k}),(0,V.jsx)(`p`,{className:`mt-3 font-display text-[28px]`,children:(0,V.jsx)(z_,{to:e.v,suffix:e.s})})]},e.k))}),(0,V.jsx)(`div`,{className:`mt-5 rounded-2xl bg-surface p-4`,children:(0,V.jsxs)(`div`,{className:`flex items-end justify-between`,children:[(0,V.jsxs)(`div`,{children:[(0,V.jsx)(`p`,{className:`text-[11px] uppercase tracking-wider text-muted-foreground`,children:`Audience growth`}),(0,V.jsx)(`p`,{className:`mt-1 font-display text-lg`,children:`+182% YoY`})]}),(0,V.jsx)(`div`,{className:`flex gap-1`,children:[24,36,28,48,42,60,52,72,68,88,76,96].map((e,t)=>(0,V.jsx)(Y.span,{initial:{height:0},whileInView:{height:e},viewport:{once:!0},transition:{duration:.7,delay:t*.05,ease:[.2,.7,.2,1]},className:`w-[10px] rounded-full bg-accent-deep/70`,style:{height:e}},t))})]})})]})})})]})})})}function V_(){let[e,t]=(0,b.useState)(!1),[n,r]=(0,b.useState)({name:``,email:``,phone:``,company:``,message:``}),[i,a]=(0,b.useState)(!1);return(0,V.jsxs)(`section`,{id:`cta`,className:`relative overflow-hidden py-20 lg:py-24`,children:[(0,V.jsx)(`img`,{src:xd,alt:``,"aria-hidden":!0,className:`pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-20`}),(0,V.jsx)(`div`,{className:`pointer-events-none absolute inset-0 -z-10 bg-background/90`}),(0,V.jsxs)(`div`,{className:`container-x`,children:[(0,V.jsxs)(`div`,{className:`mx-auto mb-14 max-w-5xl text-center`,children:[(0,V.jsx)(`span`,{className:`eyebrow mx-auto`,children:`Let's Begin`}),(0,V.jsxs)(`h2`,{className:`\r
     mx-auto\r
     mt-4\r
     max-w-4xl\r
@@ -785,7 +785,7 @@ md:text-[22px]\r
     tracking-tight\r
     md:text-[58px]\r
     lg:text-[72px]\r
-  `,children:[`Ready to build a brand people `,(0,V.jsx)(`span`,{className:`italic text-accent-deep`,children:`remember?`})]}),(0,V.jsx)(`h5`,{className:`\r
+  `,children:[`Ready to build a brand people`,` `,(0,V.jsx)(`span`,{className:`italic text-accent-deep`,children:`remember?`})]}),(0,V.jsx)(`h5`,{className:`\r
     mx-auto\r
     mt-5\r
     max-w-2xl\r
@@ -793,24 +793,28 @@ md:text-[22px]\r
     text-[16px]\r
     leading-7\r
     text-muted-foreground\r
-  `,children:`Tell us about your project and we'll get back within two business days with the next steps.`})]}),(0,V.jsxs)(`div`,{className:`grid gap-8 lg:grid-cols-12`,children:[(0,V.jsx)(`div`,{className:`lg:col-span-7`,children:(0,V.jsxs)(`form`,{onSubmit:e=>{e.preventDefault(),t(!0),r({name:``,email:``,phone:``,company:``,message:``}),setTimeout(()=>{t(!1)},5e3)},className:`\r
+  `,children:`Tell us about your project and we'll get back within two business days with the next steps.`})]}),(0,V.jsxs)(`div`,{className:`grid gap-8 lg:grid-cols-12`,children:[(0,V.jsx)(`div`,{className:`lg:col-span-7`,children:(0,V.jsxs)(`form`,{onSubmit:async e=>{e.preventDefault(),a(!0);let i=new URLSearchParams({NAME:n.name,EMAIL:n.email,PHONE:n.phone,COMPANY:n.company,DESCRIPTION:n.message});try{(await(await fetch(`https://script.google.com/macros/s/AKfycbzE8O7CtuJCyI6nKBnGZQ3YBjzYXy_V1RhyJvXOIl7QEZBFCesmU_igyTudJmB7UqKNqw/exec`,{method:`POST`,body:i})).json()).success&&(t(!0),r({name:``,email:``,phone:``,company:``,message:``}),setTimeout(()=>{t(!1)},3e3))}catch(e){console.error(e)}finally{a(!1)}},className:`\r
                 rounded-[28px]\r
                 border\r
                 border-border\r
                 bg-background\r
                 p-6\r
                 lg:p-8\r
-              `,children:[e&&(0,V.jsx)(`div`,{className:`\r
-                    mb-6\r
-                    rounded-xl\r
-                    border\r
-                    border-green-200\r
-                    bg-green-50\r
-                    px-4\r
-                    py-3\r
-                    text-sm\r
-                    text-green-700\r
-                  `,children:`✓ Thank you! Your inquiry has been sent successfully.`}),(0,V.jsxs)(`div`,{className:`grid gap-5 md:grid-cols-2`,children:[(0,V.jsx)(`input`,{type:`text`,placeholder:`Full Name`,required:!0,value:n.name,onChange:e=>r({...n,name:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`}),(0,V.jsx)(`input`,{type:`email`,placeholder:`Email Address`,required:!0,value:n.email,onChange:e=>r({...n,email:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`})]}),(0,V.jsxs)(`div`,{className:`mt-5 grid gap-5 md:grid-cols-2`,children:[(0,V.jsx)(`input`,{type:`tel`,placeholder:`Phone Number`,value:n.phone,onChange:e=>r({...n,phone:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`}),(0,V.jsx)(`input`,{type:`text`,placeholder:`Company`,value:n.company,onChange:e=>r({...n,company:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`})]}),(0,V.jsx)(`textarea`,{rows:6,required:!0,placeholder:`Tell us about your project...`,value:n.message,onChange:e=>r({...n,message:e.target.value}),className:`\r
+              `,children:[e&&(0,V.jsxs)(`div`,{className:`\r
+      mb-6\r
+      rounded-xl\r
+      border\r
+      border-green-200\r
+      bg-green-50\r
+      px-4\r
+      py-4\r
+      text-sm\r
+      text-green-700\r
+      animate-in\r
+      fade-in\r
+      slide-in-from-top-2\r
+      duration-500\r
+    `,children:[(0,V.jsx)(`div`,{className:`font-medium`,children:`✓ Inquiry submitted successfully`}),(0,V.jsx)(`div`,{className:`mt-1 text-green-600`,children:`Thank you for reaching out. We'll review your project details and get back to you within 2 business days.`})]}),(0,V.jsxs)(`div`,{className:`grid gap-5 md:grid-cols-2`,children:[(0,V.jsx)(`input`,{type:`text`,name:`name`,placeholder:`Full Name`,required:!0,value:n.name,onChange:e=>r({...n,name:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`}),(0,V.jsx)(`input`,{type:`email`,name:`email`,placeholder:`Email Address`,required:!0,value:n.email,onChange:e=>r({...n,email:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`})]}),(0,V.jsxs)(`div`,{className:`mt-5 grid gap-5 md:grid-cols-2`,children:[(0,V.jsx)(`input`,{type:`tel`,name:`phone`,placeholder:`Phone Number`,value:n.phone,onChange:e=>r({...n,phone:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`}),(0,V.jsx)(`input`,{type:`text`,name:`company`,placeholder:`Company`,value:n.company,onChange:e=>r({...n,company:e.target.value}),className:`rounded-xl border border-border bg-transparent px-4 py-3 outline-none focus:border-accent-deep`})]}),(0,V.jsx)(`textarea`,{rows:6,name:`description`,required:!0,placeholder:`Tell us about your project...`,value:n.message,onChange:e=>r({...n,message:e.target.value}),className:`\r
     mt-5\r
     w-full\r
     rounded-xl\r
@@ -821,10 +825,11 @@ md:text-[22px]\r
     py-3\r
     outline-none\r
     focus:border-accent-deep\r
-  `}),(0,V.jsx)(`button`,{type:`submit`,disabled:e,className:`\r
+  `}),(0,V.jsx)(`button`,{type:`submit`,disabled:i,className:`\r
     mt-6\r
     inline-flex\r
     items-center\r
+    justify-center\r
     gap-3\r
     rounded-full\r
     bg-foreground\r
@@ -832,10 +837,14 @@ md:text-[22px]\r
     py-3.5\r
     text-sm\r
     text-background\r
-    transition\r
+    transition-all\r
+    duration-300\r
+    hover:scale-105\r
     hover:opacity-90\r
-    disabled:opacity-50\r
-  `,children:e?`Sent Successfully ✓`:`Send Inquiry →`})]})}),(0,V.jsx)(`div`,{className:`lg:col-span-5`,children:(0,V.jsxs)(`div`,{className:`\r
+    active:scale-95\r
+    disabled:cursor-not-allowed\r
+    disabled:opacity-70\r
+  `,children:i?(0,V.jsxs)(V.Fragment,{children:[(0,V.jsxs)(`svg`,{className:`h-4 w-4 animate-spin`,viewBox:`0 0 24 24`,fill:`none`,children:[(0,V.jsx)(`circle`,{cx:`12`,cy:`12`,r:`10`,stroke:`currentColor`,strokeWidth:`4`,opacity:`0.25`}),(0,V.jsx)(`path`,{d:`M22 12a10 10 0 00-10-10`,stroke:`currentColor`,strokeWidth:`4`})]}),`Sending...`]}):e?`✓ Sent Successfully`:`Send Inquiry →`})]})}),(0,V.jsx)(`div`,{className:`lg:col-span-5`,children:(0,V.jsxs)(`div`,{className:`\r
                 h-full\r
                 overflow-hidden\r
                 rounded-[28px]\r

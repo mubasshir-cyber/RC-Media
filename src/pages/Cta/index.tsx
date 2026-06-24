@@ -50,7 +50,7 @@ export function Cta() {
 
         setTimeout(() => {
           setSubmitted(false);
-        }, 3000);
+        }, 5000);
       }
     } catch (error) {
       console.error(error);
