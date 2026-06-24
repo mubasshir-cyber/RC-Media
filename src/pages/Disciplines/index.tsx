@@ -450,30 +450,31 @@ export function Disciplines() {
             transition={{ duration: 0.45 }}
             className="mt-16"
           >
-            {/* Intro */}
-            {/* <div className="max-w-2xl">
-              <p className="text-[15px] leading-8 text-muted-foreground">{current.sub}</p>
-            </div> */}
+      
 
             {/* Categories in One Row */}
             <div
-              className="
+  className="
     mt-10
     grid
+    grid-cols-1
     gap-5
     md:gap-6
     lg:mt-16
-    lg:gap-8
     lg:grid-cols-3
+    lg:gap-8
   "
-            >
+>
+  
               {current.categories.map((category, idx) => (
                 <div
                   key={category.title}
                   className="rounded-[28px] border border-border bg-background p-5"
                 >
                   {/* Header */}
-                  <div className="mb-5 flex items-center justify-between">
+                  <div
+                   className="mb-5 flex height-200px items-center justify-between"
+                   >
                     <div>
                       <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                         {String(idx + 1).padStart(2, "0")}
@@ -531,7 +532,9 @@ export function Disciplines() {
                     {category.items.map((item, i) => (
                       <SwiperSlide key={i}>
                         <article className="group">
-                          <div className="relative overflow-hidden rounded-[22px]">
+                          <div 
+                          className="relative height-200px overflow-hidden rounded-[22px]"
+                          >
                             <img
                               src={item.img}
                               alt={item.title}
@@ -546,13 +549,17 @@ export function Disciplines() {
 "
                             />
 
-                            <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] backdrop-blur">
+                            <span 
+                            className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] backdrop-blur"
+                            >
                               {item.tag}
                             </span>
                           </div>
 
                           <div className="mt-5">
-                            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                            <p 
+                            className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+                            >
                               {item.client}
                             </p>
 

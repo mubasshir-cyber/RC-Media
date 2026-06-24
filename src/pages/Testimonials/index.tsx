@@ -107,7 +107,7 @@ export function Testimonials() {
         {/* Testimonials */}
         <div className="mt-12 overflow-hidden">
           <div className="testimonial-marquee flex w-max gap-5">
-            {[...items, ...items].map((t, i) => (
+            {[...items, ...items, ...items].map((t, i) => (
               <article
                 key={i}
                 className="

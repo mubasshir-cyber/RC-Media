@@ -105,8 +105,9 @@ export function Hero() {
           {/* Description */}
 
           <p className="mx-auto mt-6 max-w-[680px] text-[17px] leading-relaxed text-muted-foreground md:text-[18px]">
-            We help brands grow through cinematic storytelling, social media campaigns, commercial
-            production and digital content that delivers measurable results.
+            We help brands grow through cinematic storytelling, social media
+            campaigns, commercial production and digital content that delivers
+            measurable results.
           </p>
 
           {/* CTA Buttons */}
@@ -126,7 +127,9 @@ export function Hero() {
               href="#work"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-white/60 px-7 py-3.5 text-sm font-medium backdrop-blur-sm transition hover:bg-white"
             >
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-accent/20">▸</span>
+              <span className="grid h-5 w-5 place-items-center rounded-full bg-accent/20">
+                ▸
+              </span>
               Watch Our Work
             </a>
           </div>
@@ -156,13 +159,38 @@ export function Hero() {
         </motion.div>
 
         {/* Floating composition */}
-        <div className="relative mx-auto mt-16 h-[420px] w-full max-w-[1080px] md:h-[520px]">
+        <div className="
+relative
+mx-auto
+mt-16
+h-[300px]
+md:h-[360px]
+lg:h-[520px]
+w-full
+max-w-[900px]
+lg:max-w-[1280px]
+">
           {/* Center card — analytics mockup */}
           <motion.div
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
-            className="absolute left-1/2 top-8 z-20 w-[min(560px,92%)] -translate-x-1/2 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+            className="
+absolute
+left-1/2
+top-8
+z-20
+w-[92%]
+max-w-[560px]
+lg:max-w-[700px]
+-translate-x-1/2
+rounded-2xl
+border
+border-border
+bg-card
+p-5
+shadow-[var(--shadow-card)]
+"
           >
             <div className="flex items-center justify-between text-[11px] text-muted-foreground">
               <span className="flex items-center gap-2">
@@ -187,11 +215,23 @@ export function Hero() {
               ))}
             </div>
             <div className="mt-5">
-              <svg viewBox="0 0 400 80" className="h-16 w-full" preserveAspectRatio="none">
+              <svg
+                viewBox="0 0 400 80"
+                className="h-16 w-full"
+                preserveAspectRatio="none"
+              >
                 <defs>
                   <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="oklch(0.79 0.06 152)" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="oklch(0.79 0.06 152)" stopOpacity="0" />
+                    <stop
+                      offset="0%"
+                      stopColor="oklch(0.79 0.06 152)"
+                      stopOpacity="0.4"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor="oklch(0.79 0.06 152)"
+                      stopOpacity="0"
+                    />
                   </linearGradient>
                 </defs>
                 <path
@@ -210,10 +250,24 @@ export function Hero() {
 
           {/* Left card — reel thumbnail */}
           <motion.div
-            initial={{ x: -40, y: 40, opacity: 0 }}
+            initial={{ x: -60, y: 40, opacity: 0 }}
             animate={{ x: 0, y: 0, opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.35 }}
-            className="absolute left-0 top-32 hidden w-[260px] overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)] md:block float-y"
+            className="
+absolute
+left-[-35px]
+top-30
+hidden
+w-[260px]
+overflow-hidden
+rounded-2xl
+border
+border-border
+bg-card
+shadow-[var(--shadow-soft)]
+float-y
+lg:block
+"
           >
             <img
               src={shoot}
@@ -241,11 +295,25 @@ export function Hero() {
             initial={{ x: 40, y: 60, opacity: 0 }}
             animate={{ x: 0, y: 0, opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.5 }}
-            className="absolute right-0 top-44 hidden w-[280px] rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] md:block"
+            className="
+absolute
+right-[-50px]
+top-52
+hidden
+w-[280px]
+rounded-2xl
+border
+border-border
+bg-card
+p-5
+shadow-[var(--shadow-soft)]
+lg:block
+"
             style={{ animation: "float-y 9s ease-in-out infinite" }}
           >
             <p className="text-[13px] leading-relaxed text-foreground/80">
-              “They didn't just film our launch — they framed our brand for the next five years.”
+              “They didn't just film our launch — they framed our brand for the
+              next five years.”
             </p>
             <div className="mt-4 flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-accent/40 font-display text-sm">
@@ -253,32 +321,37 @@ export function Hero() {
               </span>
               <div>
                 <p className="text-[12px] font-medium">Maya Okafor</p>
-                <p className="text-[11px] text-muted-foreground">Founder, Lumen</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Founder, Lumen
+                </p>
               </div>
             </div>
           </motion.div>
         </div>
 
         {/* Marquee trust strip */}
-        <section className="relative mt-24 overflow-hidden">
+        <section className="relative mt-24 ">
           {/* Background Glow */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+          <div className="pointer-events-none absolute inset-0  " />
 
           {/* Heading */}
           <div className="mb-16 text-center">
-            <p className="text-[11px] uppercase tracking-[0.35em] text-primary">Select Clients</p>
+            <p className="text-[11px] uppercase tracking-[0.35em] text-primary">
+              Select Clients
+            </p>
 
             <h2 className="mt-4 text-4xl md:text-6xl font-medium tracking-tight">
               Trusted by ambitious brands
             </h2>
 
             <p className="mt-5 max-w-2xl mx-auto text-muted-foreground">
-              Helping brands grow through strategic content, production and digital storytelling.
+              Helping brands grow through strategic content, production and
+              digital storytelling.
             </p>
           </div>
 
           {/* Top Marquee */}
-          <div className="overflow-hidden border-y border-border/30 py-8">
+          <div className=" border-y border-border/30 py-8">
             <div className="marquee-left flex w-max items-center gap-20">
               {[...clients, ...clients].map((client, index) => (
                 <a
@@ -323,7 +396,7 @@ export function Hero() {
           </div>
 
           {/* Bottom Marquee */}
-          <div className="overflow-hidden py-8">
+          {/* <div className="overflow-hidden py-8">
             <div className="marquee-right flex w-max items-center gap-20">
               {[...clients.slice().reverse(), ...clients.slice().reverse()].map((client, index) => (
                 <a
@@ -365,7 +438,7 @@ export function Hero() {
                 </a>
               ))}
             </div>
-          </div>
+          </div> */}
         </section>
       </div>
     </section>

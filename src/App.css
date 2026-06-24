@@ -166,7 +166,7 @@
 }
 
 .testimonial-marquee {
-  animation: testimonialMarquee 40s linear infinite;
+  animation: testimonialMarquee 45s linear infinite;
 }
 
 .testimonial-marquee:hover {
@@ -179,7 +179,7 @@
   }
 
   to {
-    transform: translateX(-90%);
+    transform: translateX(-33.333%);
   }
 }
 
