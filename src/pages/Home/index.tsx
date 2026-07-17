@@ -21,9 +21,7 @@ import { Loader } from "../Loader";
 const HomePage = () => {
   return (
     <>
-      <Loader />
-      <Cursor />
-      <Nav />
+     
 
       <main className="overflow-clip">
         <Hero />
@@ -38,7 +36,6 @@ const HomePage = () => {
         <Cta />
       </main>
 
-      <Footer />
     </>
   );
 };

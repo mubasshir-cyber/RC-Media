@@ -18,25 +18,25 @@ interface Service {
 const services: Service[] = [
   {
     n: "01",
-    t: "Social Media Marketing",
+    t: "Branding & Strategy",
     defaultD:
       "Always-on content systems, paid creative and community — built around your editorial voice, not a template.",
     subServices: [
       {
-        label: "Strategy",
-        title: "Strategy & Voice",
+        label: "Strategy & Planning",
+        title: "Strategy & Planning",
         description:
           "Deep audience research, cultural alignment, and channel positioning to define how your brand speaks and converts.",
       },
       {
-        label: "Content systems",
-        title: "Content Systems",
+        label: "Branding",
+        title: "Branding",
         description:
           "Always-on content systems and community management — built around your editorial voice, not a template.",
       },
       {
-        label: "Paid creative",
-        title: "Paid Creative",
+        label: "Packaging Design",
+        title: "Packaging Design",
         description:
           "High-performance ad assets that look organic. Built to scale spend without sacrificing your brand equity.",
       },
@@ -44,25 +44,25 @@ const services: Service[] = [
   },
   {
     n: "02",
-    t: "Video Production",
+    t: "Digital Marketing",
     defaultD:
       "From treatment to colour. Brand films, commercials and documentary work shot with intent and edited with restraint.",
     subServices: [
       {
-        label: "Brand film",
-        title: "Brand Films",
+        label: "Web Development",
+        title: "Web Development",
         description:
           "Cinematic narratives that define your brand's ethos. Shot with intent, edited with restraint, and scored to linger.",
       },
       {
-        label: "Commercial",
-        title: "Commercials",
+        label: "Performance Marketing",
+        title: "Performance Marketing",
         description:
           "High-impact, polished video content for campaigns, product launches, and broad-scale distribution.",
       },
       {
-        label: "Documentary",
-        title: "Documentary",
+        label: "Social Media Management / SEO",
+        title: "Social Media Management / SEO",
         description:
           "Authentic, character-driven stories that reveal the human elements, craft, and truth behind your brand.",
       },
@@ -70,25 +70,25 @@ const services: Service[] = [
   },
   {
     n: "03",
-    t: "Photography & Reels",
+    t: "Creative Production",
     defaultD:
       "Editorial campaigns, lookbooks and short-form reels that earn attention without shouting for it.",
     subServices: [
       {
-        label: "Campaign",
-        title: "Campaigns",
+        label: "Photoshoots",
+        title: "Photoshoots",
         description:
           "Editorial photography and high-concept visuals that establish your brand's signature aesthetic for the season.",
       },
       {
-        label: "Lookbook",
-        title: "Lookbooks",
+        label: "Videoshoot",
+        title: "Videoshoot",
         description:
           "Clean, consistent, and beautiful product photography highlighting textures, details, and drape for e-commerce.",
       },
       {
-        label: "Reels",
-        title: "Reels & Shorts",
+        label: "Ad Film Production",
+        title: "Ad Film Production",
         description:
           "Short-form video assets optimized for social algorithms that capture immediate interest without shouting.",
       },
@@ -181,7 +181,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
        group
        relative
        flex
-       h-[490px]
+       h-[550px]
        flex-col
        overflow-hidden
        rounded-[28px]
@@ -243,7 +243,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           className="
         relative
         my-5
-        h-[190px]
+        min-h-[190px]
         overflow-hidden
         rounded-[22px]
         border
@@ -274,7 +274,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="relative z-10"
+            className="relative z-10 h-[72px]"
           >
             <h3
               className="
@@ -310,7 +310,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="relative z-10 mt-4 min-h-[70px]"
+            className="relative z-10 mt-4 h-[100px]"
           >
             <p
               className="

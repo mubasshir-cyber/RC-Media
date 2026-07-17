@@ -50,12 +50,12 @@ const disciplines: Discipline[] = [
   {
     id: "photo",
     n: "01",
-    label: "Photoshoots",
+    label: "Branding & Strategy",
     sub: " ",
 
     categories: [
       {
-        title: "Fashion",
+        title: "Strategy & Planning",
         items: [
           {
             img: ph1,
@@ -77,7 +77,7 @@ const disciplines: Discipline[] = [
       },
 
       {
-        title: "Product",
+        title: "Branding",
         items: [
           {
             img: ph3,
@@ -99,7 +99,7 @@ const disciplines: Discipline[] = [
       },
 
       {
-        title: "Social",
+        title: "Packaging Design",
         items: [
           {
             img: ph2,
@@ -125,12 +125,12 @@ const disciplines: Discipline[] = [
   {
     id: "video",
     n: "02",
-    label: "Video Production",
+    label: "Digital Marketing",
     sub: "Brand films, commercials and documentary work, end-to-end.",
 
     categories: [
       {
-        title: "Brand Films",
+        title: "Web Development",
         items: [
           {
             img: vd1,
@@ -152,7 +152,7 @@ const disciplines: Discipline[] = [
       },
 
       {
-        title: "Documentary",
+        title: "Performance Marketing",
         items: [
           {
             img: vd2,
@@ -174,7 +174,7 @@ const disciplines: Discipline[] = [
       },
 
       {
-        title: "Commercial",
+        title: "SEO",
         items: [
           {
             img: vd3,
@@ -200,12 +200,12 @@ const disciplines: Discipline[] = [
   {
     id: "social",
     n: "03",
-    label: "Social Media",
+    label: "Creative Production",
     sub: "Always-on content systems, paid creative and reels that travel.",
 
     categories: [
       {
-        title: "Content Systems",
+        title: "Photoshoots",
         items: [
           {
             img: sm1,
@@ -227,7 +227,7 @@ const disciplines: Discipline[] = [
       },
 
       {
-        title: "Reels",
+        title: "Videoshoot",
         items: [
           {
             img: sm2,
@@ -249,7 +249,7 @@ const disciplines: Discipline[] = [
       },
 
       {
-        title: "Campaigns",
+        title: "Ad Film Production",
         items: [
           {
             img: sm3,
@@ -424,9 +424,8 @@ export function Disciplines() {
 
                     <span className="relative flex items-center justify-center gap-2">
                       <span
-                        className={`text-[9px] ${
-                          on ? "text-background/60" : "text-muted-foreground"
-                        }`}
+                        className={`text-[9px] ${on ? "text-background/60" : "text-muted-foreground"
+                          }`}
                       >
                         {d.n}
                       </span>
@@ -450,11 +449,11 @@ export function Disciplines() {
             transition={{ duration: 0.45 }}
             className="mt-16"
           >
-      
+
 
             {/* Categories in One Row */}
             <div
-  className="
+              className="
     mt-10
     grid
     grid-cols-1
@@ -464,8 +463,8 @@ export function Disciplines() {
     lg:grid-cols-3
     lg:gap-8
   "
->
-  
+            >
+
               {current.categories.map((category, idx) => (
                 <div
                   key={category.title}
@@ -473,8 +472,8 @@ export function Disciplines() {
                 >
                   {/* Header */}
                   <div
-                   className="mb-5 flex height-200px items-center justify-between"
-                   >
+                    className="mb-5 flex height-200px items-center justify-between"
+                  >
                     <div>
                       <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                         {String(idx + 1).padStart(2, "0")}
@@ -532,8 +531,8 @@ export function Disciplines() {
                     {category.items.map((item, i) => (
                       <SwiperSlide key={i}>
                         <article className="group">
-                          <div 
-                          className="relative height-200px overflow-hidden rounded-[22px]"
+                          <div
+                            className="relative height-200px overflow-hidden rounded-[22px]"
                           >
                             <img
                               src={item.img}
@@ -549,16 +548,16 @@ export function Disciplines() {
 "
                             />
 
-                            <span 
-                            className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] backdrop-blur"
+                            <span
+                              className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] backdrop-blur"
                             >
                               {item.tag}
                             </span>
                           </div>
 
                           <div className="mt-5">
-                            <p 
-                            className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+                            <p
+                              className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
                             >
                               {item.client}
                             </p>

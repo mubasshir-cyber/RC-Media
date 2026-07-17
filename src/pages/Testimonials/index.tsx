@@ -22,6 +22,78 @@ const items = [
     r: "CMO · Halcyon",
     img: p3,
   },
+  {
+    q: "Aevum doesn't pitch — they listen, then they direct. The film they delivered shifted how our investors talked about us.",
+    n: "Idris Vale",
+    r: "CEO · Nordhaus",
+    img: p1,
+  },
+  {
+    q: "It's the only studio that's made our brand feel like a magazine and a movie at the same time.",
+    n: "Maya Okafor",
+    r: "Founder · Lumen",
+    img: p2,
+  },
+  {
+    q: "Calm, exacting, fast where it matters. Six campaigns in, we still treat them as part of the team.",
+    n: "Theo Marchetti",
+    r: "CMO · Halcyon",
+    img: p3,
+  },
+  {
+    q: "Aevum doesn't pitch — they listen, then they direct. The film they delivered shifted how our investors talked about us.",
+    n: "Idris Vale",
+    r: "CEO · Nordhaus",
+    img: p1,
+  },
+  {
+    q: "It's the only studio that's made our brand feel like a magazine and a movie at the same time.",
+    n: "Maya Okafor",
+    r: "Founder · Lumen",
+    img: p2,
+  },
+  {
+    q: "Calm, exacting, fast where it matters. Six campaigns in, we still treat them as part of the team.",
+    n: "Theo Marchetti",
+    r: "CMO · Halcyon",
+    img: p3,
+  },
+  {
+    q: "Aevum doesn't pitch — they listen, then they direct. The film they delivered shifted how our investors talked about us.",
+    n: "Idris Vale",
+    r: "CEO · Nordhaus",
+    img: p1,
+  },
+  {
+    q: "It's the only studio that's made our brand feel like a magazine and a movie at the same time.",
+    n: "Maya Okafor",
+    r: "Founder · Lumen",
+    img: p2,
+  },
+  {
+    q: "Calm, exacting, fast where it matters. Six campaigns in, we still treat them as part of the team.",
+    n: "Theo Marchetti",
+    r: "CMO · Halcyon",
+    img: p3,
+  },
+  {
+    q: "Aevum doesn't pitch — they listen, then they direct. The film they delivered shifted how our investors talked about us.",
+    n: "Idris Vale",
+    r: "CEO · Nordhaus",
+    img: p1,
+  },
+  {
+    q: "It's the only studio that's made our brand feel like a magazine and a movie at the same time.",
+    n: "Maya Okafor",
+    r: "Founder · Lumen",
+    img: p2,
+  },
+  {
+    q: "Calm, exacting, fast where it matters. Six campaigns in, we still treat them as part of the team.",
+    n: "Theo Marchetti",
+    r: "CMO · Halcyon",
+    img: p3,
+  },
 ];
 
 export function Testimonials() {

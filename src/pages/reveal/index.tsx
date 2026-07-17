@@ -6,10 +6,21 @@ const v: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.2, 0.7, 0.2, 1] } },
 };
 
+const motionCache: Record<string, any> = {};
+
 export function Reveal({
   children, className, delay = 0, as: As = "div",
 }: { children: ReactNode; className?: string; delay?: number; as?: any }) {
-  const MotionTag = motion(As);
+  let MotionTag = As;
+  if (typeof As === "string") {
+    if (!motionCache[As]) {
+      motionCache[As] = motion(As as any);
+    }
+    MotionTag = motionCache[As];
+  } else {
+    MotionTag = motion(As);
+  }
+
   return (
     <MotionTag
       className={className}
