@@ -14,6 +14,8 @@ const projects = workData.map((item) => ({
   n: item.revenue,
   client: item.client,
   title: item.title,
+  highlight: item.highlight,
+  suffix: item.suffix,
   shortDescription: item.subtitle,
   sector: item.industry,
   year: item.year,
@@ -25,18 +27,16 @@ export function Work() {
   const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = useCallback(() => {
-    console.log("NEXT");
+    // console.log("NEXT");
     setCurrentIndex(prev => {
-      console.log("next:", prev, "->", (prev + 1) % projects.length);
       return (prev + 1) % projects.length;
     });
     setProgress(0);
   }, []);
 
   const prevSlide = useCallback(() => {
-    console.log("PREV");
+    // console.log("PREV");
     setCurrentIndex(prev => {
-      console.log("prev:", prev, "->", (prev - 1 + projects.length) % projects.length);
       return (prev - 1 + projects.length) % projects.length;
     });
     setProgress(0);
@@ -84,15 +84,6 @@ export function Work() {
       nextSlide();
     }
   }, [progress, nextSlide]);
-
-  useEffect(() => {
-    console.log(
-      "Index:",
-      currentIndex,
-      "Project:",
-      projects[currentIndex].client
-    );
-  }, [currentIndex]);
 
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
@@ -346,6 +337,8 @@ type ProjectType = {
   n: string;
   client: string;
   title: string;
+  highlight: string;
+  suffix: string;
   shortDescription: string;
   sector: string;
   year: string;
@@ -359,6 +352,8 @@ function Project({
   img,
   client,
   title,
+  highlight,
+  suffix,
   shortDescription,
   sector,
   year,
@@ -459,7 +454,10 @@ function Project({
                 tracking-tight
               "
             >
-              {title}
+              {title}{" "}  
+              <span className="italic text-accent-deep">{highlight}</span>{" "}
+  {suffix}
+
             </Reveal>
 
             <p

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useParams, Link } from "react-router-dom";
 import workData from "../../../data/workData";
+import { useEffect, useState } from "react";
 
 export default function WorkDetails() {
   const { slug } = useParams();
@@ -11,6 +12,15 @@ export default function WorkDetails() {
     (item) => item.slug === project.slug
   );
   const nextProject = workData[(currentIndex + 1) % workData.length];
+const [activeStep, setActiveStep] = useState(0);
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    setActiveStep((prev) => (prev + 1) % project.process.length);
+  },100); // Change every 1.8s
+
+  return () => clearInterval(interval);
+}, [project.process.length]);
 
   if (!project) {
     return (
@@ -29,28 +39,29 @@ export default function WorkDetails() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="max-w-5xl"
+          className="max-w-7xl"
         >
           <span className="eyebrow">{project.category} · {project.year}</span>
-
-          <h1
-            className="
-              mt-6
-              font-display
-              text-[44px]
-              font-medium
-              leading-[0.9]
-              tracking-tight
-              md:text-[72px]
-            "
-          >
-            {project.title}
-          </h1>
+        <h1
+          className="
+            mt-6
+            font-display
+            text-[44px]
+            font-medium
+            leading-[0.9]
+            tracking-tight
+            md:text-[72px]
+          "
+        >
+          {project.title}{" "}
+          <span className="italic text-accent-deep">{project.highlight}</span>{" "}
+          {project.suffix}
+        </h1>
 
           <p
             className="
               mt-8
-              max-w-2xl
+              max-w-7xl
               text-lg
               leading-8
               text-muted-foreground
@@ -257,29 +268,43 @@ export default function WorkDetails() {
 
 
       {/* PROCESS — HORIZONTAL TIMELINE */}
+      
       <div className="container-x mt-28">
         <h2 className="font-display text-4xl">Our Process</h2>
 
         <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-0">
           {project.process.map((step, i, arr) => (
             <div key={step} className="flex flex-1 items-center">
-              <div
-                className="
-            w-full
-            min-h-[150px]
-            rounded-[28px]
-            border
-            border-border
-            bg-background
-            p-6
-            text-center
-          "
-              >
-                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <p className="mt-3 font-medium">{step}</p>
-              </div>
+                  <motion.div
+      animate={{
+        scale: activeStep === i ? 1.08 : 1,
+      }}
+      transition={{
+        duration: 0.01,
+        ease: "easeOut",
+      }}
+      className={`
+        w-full
+        min-h-[150px]
+        rounded-[28px]
+        border
+        bg-background
+        p-6
+        text-center
+        transition-all
+        duration-450
+        ${i <= activeStep
+  ? "border-accent shadow-lg shadow-accent/15"
+  : "border-border"
+        }
+      `}
+    >
+      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        {String(i + 1).padStart(2, "0")}
+      </p>
+
+      <p className="mt-3 font-medium">{step}</p>
+    </motion.div>
 
               {i < arr.length - 1 && (
                 <span
@@ -313,7 +338,7 @@ export default function WorkDetails() {
         p-10
         transition-all
         duration-300
-        hover:border-accent-deep
+        hover:border-accent
       "
           >
             <span className="eyebrow">Next Project</span>
@@ -326,7 +351,9 @@ export default function WorkDetails() {
           leading-none
         "
             >
-              {nextProject.title}
+              {nextProject.title}{" "}
+          <span className="italic text-accent-deep">{nextProject.highlight}</span>{" "}
+          {nextProject.suffix}
             </h3>
 
             <p className="mt-4 text-muted-foreground">

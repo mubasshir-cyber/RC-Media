@@ -1,13 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Logo from '../../assets/logo.png'
+import { Link, useLocation } from "react-router-dom";
+
 const links = [
-  { label: "Work", href: "#work" },
+  { label: "Work", href: "work", type: "route"},
   { label: "Services", href: "#services" },
   { label: "Story", href: "#story" },
   { label: "Impact", href: "#impact" },
   { label: "Contact", href: "#cta" },
 ];
+
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -23,7 +26,16 @@ export function Nav() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+  const location = useLocation();
 
+  const handleLogoClick = () => {
+    if (location.pathname === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+};
   return (
     <>
       <header
@@ -38,20 +50,49 @@ export function Nav() {
             <span className="font-display text-[15px] font-medium tracking-tight">Aevummmm</span>
             <span className="ml-1 hidden text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:inline">Studio</span>
           </a> */}
+<Link
+  to="/"
+  onClick={handleLogoClick}
+  data-cursor="Home"
+  className="flex items-center gap-2"
+>
+  <img src={Logo} alt="Logo" className="w-[50px]" />
+</Link>
 
-          <a href="#" data-cursor="Home" className="flex items-center gap-2">
-            <img src={Logo} alt="Logo" className="w-[50px]" />
-          </a>
 
-          <nav className="hidden items-center gap-9 md:flex">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} data-cursor="View"
-                className="group relative text-[13px] text-foreground/70 transition hover:text-foreground">
-                {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent-deep transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </nav>
+<nav className="hidden items-center gap-9 md:flex">
+  {links.map((l) =>
+    l.type === "route" ? (
+      <Link
+        key={l.href}
+        to={l.href}
+        data-cursor="View"
+        className="
+          group relative text-[13px]
+          text-foreground/70
+          transition hover:text-foreground
+        "
+      >
+        {l.label}
+        <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent-deep transition-all duration-300 group-hover:w-full" />
+      </Link>
+    ) : (
+      <a
+        key={l.href}
+        href={l.href}
+        data-cursor="View"
+        className="
+          group relative text-[13px]
+          text-foreground/70
+          transition hover:text-foreground
+        "
+      >
+        {l.label}
+        <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent-deep transition-all duration-300 group-hover:w-full" />
+      </a>
+    )
+  )}
+</nav>
 
           <div className="flex items-center gap-3">
             <a href="#cta" data-cursor="Start"

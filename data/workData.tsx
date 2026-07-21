@@ -11,7 +11,9 @@ const workData = [{
 
   heroImage: p1,
 
-  title: "From content to ₹8,50,000 revenue in March.",
+  title: "From content to",
+  highlight: "₹8,50,000",
+  suffix: "revenue in March.",
 
   subtitle:
     "Base Kitchen partnered with us to turn performance marketing and creative strategy into a scalable growth engine — one that generated real, measurable revenue in a single month.",
@@ -82,7 +84,9 @@ const workData = [{
 
   heroImage: p1,
 
-  title: "Growing monthly revenue from 2.8L to 4.2L with content & marketing.",
+  title: "Growing monthly revenue from",
+  highlight: "2.8L to 4.2L",
+  suffix: "with content & marketing.",
 
   subtitle:
     "My Happy Space partnered with us from day one to build a complete digital growth system through social media management, content creation, SEO, and lead generation—resulting in consistent revenue growth and a stronger online presence.",
@@ -155,7 +159,9 @@ const workData = [{
 
   heroImage: p1,
 
-  title: "Building visibility where buyers were already searching.",
+  title: "Building visibility where",
+  highlight: "customers",
+  suffix: "were already searching.",
 
   subtitle:
     "Pocket Ghar partnered with us to strengthen its online presence through SEO and content strategy, helping the platform rank for high-intent real estate keywords and become a trusted destination for the Jain community.",
@@ -227,8 +233,9 @@ const workData = [{
 
   heroImage: p1,
 
-  title: "Expanding a local business beyond city limits.",
-
+  title: "Expanding a local business beyond",
+  highlight: "local ",
+  suffix: "visibility.",
   subtitle:
     "WRS partnered with us to improve its local search visibility through website SEO and Google Business optimization, helping the business attract higher-quality inquiries, increase service pricing, and reach customers beyond Maharashtra.",
 
@@ -299,7 +306,9 @@ const workData = [{
 
   heroImage: p1,
 
-  title: "Building a fabric brand customers remember.",
+  title: "Building a fabric brand",
+  highlight: "customers",
+  suffix: "remember.",
 
   subtitle:
     "Decorra Fabric partnered with us to establish a stronger brand presence through social media marketing, content creation, and offline marketing—creating a consistent identity that attracted both online engagement and local customers.",
@@ -370,7 +379,9 @@ const workData = [{
 
   heroImage: p1,
 
-  title: "Creative content that exceeded every expectation.",
+  title: "Creative content that",
+  highlight: "exceeded",
+  suffix: "every expectation.",
 
   subtitle:
     "OSM partnered with us for one of our earliest creative projects, where we combined AI-powered video production with on-site content creation to deliver engaging visuals that achieved far better results than anticipated.",

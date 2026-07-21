@@ -398,7 +398,7 @@ export function Disciplines() {
                     onClick={() => setActive(d.id)}
                     className={`
               relative
-              min-w-[120px]
+              min-w-[100px]
               sm:min-w-[130px]
               rounded-full
               px-5
@@ -423,12 +423,12 @@ export function Disciplines() {
                     )}
 
                     <span className="relative flex items-center justify-center gap-2">
-                      <span
+                      {/* <span
                         className={`text-[9px] ${on ? "text-background/60" : "text-muted-foreground"
                           }`}
                       >
                         {d.n}
-                      </span>
+                      </span> */}
 
                       <span>{d.label}</span>
                     </span>
